@@ -198,6 +198,8 @@ export function AppProvider({ children }) {
         setDbData(data);
         setSyncStatus('Sync OK');
         loadSystemNotifications(data.settings);
+      } else if (res.status === 401 && token !== 'super_admin_session') {
+        handleLogout();
       } else {
         setSyncStatus('Sync Error');
       }
@@ -224,6 +226,8 @@ export function AppProvider({ children }) {
         setDbData(updatedData);
         setSyncStatus('Sync OK');
         loadSystemNotifications(updatedData.settings);
+      } else if (res.status === 401 && token !== 'super_admin_session') {
+        handleLogout();
       } else {
         setSyncStatus('Sync Error');
       }
